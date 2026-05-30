@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Pessoas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans antialiased min-h-screen">
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <header class="mb-8 text-center md:text-left">
+            <h1 class="text-3xl font-bold text-gray-800 tracking-tight">Sistema de Cadastro de Pessoas</h1>
+            <div class="text-gray-600">Gerenciamento completo integrado à API em <a href="https://api-crud-pessoas.onrender.com" target="_blank" class="text-blue-500 hover:underline">https://api-crud-pessoas.onrender.com</a></div>
+            <div class="text-gray-600">Veja a documentação em <a href="https://api-crud-pessoas.onrender.com/docs" target="_blank" class="text-blue-500 hover:underline">https://api-crud-pessoas.onrender.com/docs</a></div>
+        </header>
+
+        <div id="alertBox" class="hidden mb-6 p-4 rounded-lg border text-sm font-medium transition-all duration-300"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-md p-6 sticky top-6">
+                    <h2 id="formTitle" class="text-xl font-semibold text-gray-800 mb-4 border-b pb-2">Nova Pessoa</h2>
+                    
+                    <form id="pessoaForm" class="space-y-4">
+                        <input type="hidden" id="pessoaId" value="">
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Nome</label>
+                                <input type="text" id="nome" required minlength="2" maxlength="100" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Sobrenome</label>
+                                <input type="text" id="sobrenome" required minlength="2" maxlength="100" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase">E-mail</label>
+                            <input type="email" id="email" required class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase">WhatsApp</label>
+                            <input type="text" id="whatsapp" required placeholder="+5511999999999" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="col-span-2">
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">CEP</label>
+                                <input type="text" id="cep" required minlength="8" maxlength="10" placeholder="00000-000" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Estado (UF)</label>
+                                <input type="text" id="estado" required minlength="2" maxlength="2" placeholder="SP" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm uppercase">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="col-span-2">
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Rua</label>
+                                <input type="text" id="rua" required minlength="3" maxlength="200" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Número</label>
+                                <input type="text" id="numero" required minlength="1" maxlength="20" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Bairro</label>
+                                <input type="text" id="bairro" required minlength="2" maxlength="100" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Cidade</label>
+                                <input type="text" id="cidade" required minlength="2" maxlength="100" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase">Complemento <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                            <input type="text" id="complemento" maxlength="100" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase">Observações <span class="text-gray-400 font-normal">(Opcional)</span></label>
+                            <textarea id="observacoes" rows="2" maxlength="1000" class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm resize-none"></textarea>
+                        </div>
+
+                        <div class="flex gap-2 pt-2">
+                            <button type="submit" id="submitBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md shadow transition text-sm">
+                                Salvar Cadastro
+                            </button>
+                            <button type="button" id="cancelBtn" onclick="resetForm()" class="hidden bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-4 rounded-md transition text-sm">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="px-6 py-4 border-b flex justify-between items-center bg-gray-50">
+                        <h2 class="text-xl font-semibold text-gray-800">Pessoas Cadastradas</h2>
+                        <button onclick="buscarPessoas()" class="text-sm bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 font-medium py-1.5 px-3 rounded-md shadow-sm transition">
+                            Atualizar Lista
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200 text-left text-sm">
+                            <thead class="bg-gray-100 text-gray-600 uppercase text-xs font-semibold tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-3">Nome</th>
+                                    <th class="px-6 py-3">Contato</th>
+                                    <th class="px-6 py-3">Localização</th>
+                                    <th class="px-6 py-3 text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pessoasTableBody" class="divide-y divide-gray-200 text-gray-700">
+                                <tr>
+                                    <td colspan="4" class="px-6 py-8 text-center text-gray-400 italic">Carregando dados...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Altere para a URL correta do seu backend FastAPI local ou de produção
+const API_URL = "https://api-crud-pessoas.onrender.com";
+
+// Elementos do DOM
+const form = document.getElementById('pessoaForm');
+const formTitle = document.getElementById('formTitle');
+const submitBtn = document.getElementById('submitBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+const tableBody = document.getElementById('pessoasTableBody');
+const alertBox = document.getElementById('alertBox');
+const cepInput = document.getElementById('cep');
+
+// Carregar a lista assim que a página abrir
+document.addEventListener('DOMContentLoaded', buscarPessoas);
+
+// --- INTEGRAÇÃO COM VIA CEP ---
+cepInput.addEventListener('blur', async () => {
+    // Remove qualquer caractere que não seja número (ex: traços ou espaços)
+    const cep = cepInput.value.replace(/\D/g, '');
+
+    // Valida se o CEP possui exatamente 8 dígitos antes de buscar
+    if (cep.length === 8) {
+        try {
+            // Mostra um estado visual de carregamento nos campos de endereço
+            definirEstadoCarregamentoEndereco(true);
+
+            const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+            const dadosEndereco = await response.json();
+
+            if (dadosEndereco.erro) {
+                showAlert("CEP não encontrado.", "error");
+                limparCamposEndereco();
+            } else {
+                // Preenche os campos automaticamente com o retorno da API
+                document.getElementById('rua').value = dadosEndereco.logradouro || '';
+                document.getElementById('bairro').value = dadosEndereco.bairro || '';
+                document.getElementById('cidade').value = dadosEndereco.localidade || '';
+                document.getElementById('estado').value = dadosEndereco.uf || '';
+                document.getElementById('complemento').value = dadosEndereco.complemento || '';
+                
+                // Move o foco para o campo de número para melhorar a usabilidade
+                document.getElementById('numero').focus();
+            }
+        } catch (error) {
+            showAlert("Erro ao buscar o CEP automaticamente.", "error");
+        } finally {
+            definirEstadoCarregamentoEndereco(false);
+        }
+    }
+});
+
+function definirEstadoCarregamentoEndereco(carregando) {
+    const campos = ['rua', 'bairro', 'cidade', 'estado'];
+    campos.forEach(id => {
+        const campo = document.getElementById(id);
+        if (carregando) {
+            campo.placeholder = "Buscando...";
+            campo.classList.add('bg-gray-50');
+        } else {
+            campo.placeholder = "";
+            campo.classList.remove('bg-gray-50');
+        }
+    });
+}
+
+function limparCamposEndereco() {
+    document.getElementById('rua').value = '';
+    document.getElementById('bairro').value = '';
+    document.getElementById('cidade').value = '';
+    document.getElementById('estado').value = '';
+}
+// --------------------------------
+
+// Controlar Envio do Formulário (Criar ou Atualizar)
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const id = document.getElementById('pessoaId').value;
+    
+    const payload = {
+        nome: document.getElementById('nome').value,
+        sobrenome: document.getElementById('sobrenome').value,
+        email: document.getElementById('email').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        cep: document.getElementById('cep').value,
+        rua: document.getElementById('rua').value,
+        numero: document.getElementById('numero').value,
+        complemento: document.getElementById('complemento').value || null,
+        bairro: document.getElementById('bairro').value,
+        cidade: document.getElementById('cidade').value,
+        estado: document.getElementById('estado').value.toUpperCase(),
+        observacoes: document.getElementById('observacoes').value || null
+    };
+
+    try {
+        let response;
+        if (id) {
+            response = await fetch(`${API_URL}/pessoas/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        } else {
+            response = await fetch(`${API_URL}/pessoas`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        if (!response.ok) {
+            const errData = await response.json();
+            throw new Error(errData.detail ? JSON.stringify(errData.detail) : 'Erro na validação dos campos.');
+        }
+
+        showAlert(id ? "Cadastro atualizado com sucesso!" : "Pessoa cadastrada com sucesso!", "success");
+        resetForm();
+        buscarPessoas();
+
+    } catch (error) {
+        showAlert(`Erro ao salvar: ${error.message}`, "error");
+    }
+});
+
+// Buscar todas as Pessoas (GET /pessoas)
+async function buscarPessoas() {
+    try {
+        const response = await fetch(`${API_URL}/pessoas`);
+        if (!response.ok) throw new Error("Não foi possível obter a lista de cadastros.");
+        
+        const pessoas = await response.json();
+        renderTable(pessoas);
+    } catch (error) {
+        tableBody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-red-500 font-medium">Erro ao carregar dados da API. Verifique a conexão.</td></tr>`;
+    }
+}
+
+// Renderizar registros na tabela HTML
+function renderTable(pessoas) {
+    if (pessoas.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="4" class="px-6 py-8 text-center text-gray-400 italic">Nenhuma pessoa cadastrada no sistema.</td></tr>`;
+        return;
+    }
+
+    tableBody.innerHTML = '';
+    pessoas.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-gray-50 transition";
+        tr.innerHTML = `
+            <td class="px-6 py-4">
+                <div class="font-semibold text-gray-900">${p.nome} ${p.sobrenome}</div>
+                <div class="text-xs text-gray-400">ID: # ${p.id}</div>
+            </td>
+            <td class="px-6 py-4">
+                <div class="text-gray-600">${p.email}</div>
+                <div class="text-xs text-gray-500 font-mono">${p.whatsapp}</div>
+            </td>
+            <td class="px-6 py-4 text-xs text-gray-600">
+                <div>${p.rua}, nº ${p.numero}</div>
+                <div>${p.bairro} - ${p.cidade}/${p.estado}</div>
+            </td>
+            <td class="px-6 py-4 text-center space-x-2 whitespace-nowrap">
+                <button onclick="prepararEdicao(${p.id})" class="bg-amber-500 hover:bg-amber-600 text-white font-medium py-1 px-3 rounded text-xs transition">
+                    Editar
+                </button>
+                <button onclick="excluirPessoa(${p.id})" class="bg-red-600 hover:bg-red-700 text-white font-medium py-1 px-3 rounded text-xs transition">
+                    Excluir
+                </button>
+            </td>
+        `;
+        tableBody.appendChild(tr);
+    });
+}
+
+// Buscar registro único para carregar no formulário (GET /pessoas/{id})
+async function prepararEdicao(id) {
+    try {
+        const response = await fetch(`${API_URL}/pessoas/${id}`);
+        if (!response.ok) throw new Error("Erro ao buscar detalhes do cadastro.");
+        
+        const p = await response.json();
+
+        document.getElementById('pessoaId').value = p.id;
+        document.getElementById('nome').value = p.nome;
+        document.getElementById('sobrenome').value = p.sobrenome;
+        document.getElementById('email').value = p.email;
+        document.getElementById('whatsapp').value = p.whatsapp;
+        document.getElementById('cep').value = p.cep;
+        document.getElementById('rua').value = p.rua;
+        document.getElementById('numero').value = p.numero;
+        document.getElementById('complemento').value = p.complemento || '';
+        document.getElementById('bairro').value = p.bairro;
+        document.getElementById('cidade').value = p.cidade;
+        document.getElementById('estado').value = p.estado;
+        document.getElementById('observacoes').value = p.observacoes || '';
+
+        formTitle.innerText = `Editar Cadastro (#${p.id})`;
+        submitBtn.innerText = "Atualizar Cadastro";
+        submitBtn.className = "flex-1 bg-amber-500 hover:bg-amber-600 text-white font-medium py-2 px-4 rounded-md shadow transition text-sm";
+        cancelBtn.classList.remove('hidden');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+        showAlert(error.message, "error");
+    }
+}
+
+// Excluir registro (DELETE /pessoas/{id})
+async function excluirPessoa(id) {
+    if (!confirm("Tem certeza que deseja remover este cadastro permanentemente?")) return;
+
+    try {
+        const response = await fetch(`${API_URL}/pessoas/${id}`, {
+            method: 'DELETE'
+        });
+
+        if (!response.ok) throw new Error("Não foi possível excluir o cadastro.");
+
+        showAlert("Registro removido com sucesso.", "success");
+        if (document.getElementById('pessoaId').value == id) resetForm();
+        buscarPessoas();
+    } catch (error) {
+        showAlert(error.message, "error");
+    }
+}
+
+// Resetar Formulário para o estado padrão
+function resetForm() {
+    form.reset();
+    document.getElementById('pessoaId').value = '';
+    formTitle.innerText = "Nova Pessoa";
+    submitBtn.innerText = "Salvar Cadastro";
+    submitBtn.className = "flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md shadow transition text-sm";
+    cancelBtn.classList.add('hidden');
+}
+
+// Utilitário para Exibição de Alertas Visuais
+function showAlert(msg, type) {
+    alertBox.innerText = msg;
+    alertBox.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-red-50', 'text-red-800', 'border-red-200');
+
+    if (type === "success") {
+        alertBox.classList.add('bg-green-50', 'text-green-800', 'border-green-200');
+    } else {
+        alertBox.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+    }
+
+    setTimeout(() => {
+        alertBox.classList.add('hidden');
+    }, 5000);
+}
+    </script>
+</body>
+</html>
